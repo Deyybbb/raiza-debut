@@ -353,7 +353,7 @@ button,.btn,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 <section id="rsvp"><div class="wrap">
   <h2 class="script reveal">RSVP</h2>
   <p class="sub reveal">Kindly reply so we can save your seat.</p>
-  <!-- Responses are emailed to rasonaberaiza@gmail.com via FormSubmit (first submission sends an activation email to that inbox) -->
+  <!-- Responses are emailed to rasonaberaiza00@gmail.com via FormSubmit (first submission sends an activation email to that inbox) -->
   <form id="rsvpForm" class="reveal" action="https://formsubmit.co/ajax/rasonaberaiza00@gmail.com" method="POST" novalidate>
     <input type="hidden" name="_subject" value="New RSVP: Raiza Eve's 18th Birthday"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">
     <div><label>Full name<input name="name" required autocomplete="name"></label><span class="err"></span></div>
@@ -438,13 +438,10 @@ let sx=0;lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:tr
 lb.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));else if(Math.abs(dx)<10&&e.target===lbi)close()});
 
 /* ===== RSVP ===== */
-const f=$('#rsvpForm'),TO='rasonaberaiza@gmail.com';
+const f=$('#rsvpForm'),TO='rasonaberaiza00@gmail.com';
 /* Optional faster backup: paste a free Web3Forms access key (web3forms.com) here and RSVPs go through it instead of FormSubmit. */
 const W3_KEY='';
 if(W3_KEY){f.action='https://api.web3forms.com/submit';const k=document.createElement('input');k.type='hidden';k.name='access_key';k.value=W3_KEY;f.append(k)}
-function mailFallback(){const d=Object.fromEntries(new FormData(f));
-  const body=['Name: '+d.name,'Attendance: '+d.attendance,'Seats: '+d.seats,'Contact: '+d.contact,'Message: '+(d.message||'')].join('\n');
-  return 'mailto:'+TO+'?subject='+encodeURIComponent("RSVP: Raiza Eve's 18th Birthday")+'&body='+encodeURIComponent(body)}
 f.addEventListener('submit',async e=>{e.preventDefault();let ok=true;
   f.querySelectorAll('[required]').forEach(i=>{const bad=!i.value.trim();i.closest('div').querySelector('.err').textContent=bad?'Please fill this in.':'';if(bad)ok=false});
   if(!ok)return;
@@ -457,7 +454,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();let ok=true;
     clearTimeout(timer);f.style.display='none';$('#thanks').style.display='block';$('#thanks').scrollIntoView({behavior:'smooth',block:'center'});
   }catch(err){
     clearTimeout(timer);btn.disabled=false;btn.textContent='Send RSVP';
-    note.innerHTML='We could not send this online. <a href="'+mailFallback()+'">Tap here to send it by email instead</a>.';
+    note.textContent='Your RSVP could not be sent. Please check your connection and tap Send RSVP again.';
   }});
 
 /* ===== Petals & sparkles (canvas, light on mobile) ===== */
